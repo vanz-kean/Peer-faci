@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PCNHS Peer Facilitators</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #3fb7fc, #6843ec);
+      color: white;
+      text-align: center;
+    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background-color: white;
+  color: #000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+header img {
+  height: 50px;
+  margin-right: 15px;
+}
+
+.branding {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #3fb7fc;
+}
+
+    .tagline {
+      font-size: 12px;
+      color: #555;
+      margin-top: 3px;
+    }
+
+    .main-content {
+      position: relative;
+      padding: 100px 20px 50px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(to right, rgba(63,183,252,0.85), rgba(104,67,236,0.85)),
+                  url('Header_background.jpg') no-repeat center center;
+      background-size: cover;
+      background-position: center 40%;
+    }
+
+    .main-content img {
+      height: 120px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+
+    p.subtitle {
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .buttons button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: white;
+      color: #3f51b5;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .buttons button:hover {
+      background-color: #ddd;
+    }
+
+    .core-values-section {
+      background-color: #fff;
+      padding: 80px 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .core-values-list {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .core-value {
+      background-color: #fff;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      width: 280px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .core-value:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .core-value img {
+      width: 28px;
+      height: 28px;
+    }
+      .achievements-section {
+      background: #fff;
+      padding: 80px 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .achievements-section h2 {
+      font-size: 28px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #1a73e8;
+    }
+
+    .achievement-card {
+      background: #fff;
+      max-width: 350px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .achievement-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    .achievement-content {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .achievement-date {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 5px;
+    }
+
+    .achievement-title {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .achievement-description {
+      font-size: 14px;
+      color: #555;
+    }
+    .achievement-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.mentorship-section {
+  padding: 60px 30px;
+  background-color: #f1f5f9;
+  text-align: center;
+}
+
+.horizontal-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  overflow: hidden;
+}
+
+.horizontal-img {
+  width: 45%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.update-text {
+  flex: 1;
+  text-align: left;
+}
+
+.update-date {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.update-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.mentorship-section p {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .horizontal-card {
+    flex-direction: column;
+  }
+
+  .horizontal-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .update-text {
+    text-align: center;
+  }
+}
+
+.updates-section {
+  background-color: #fff;
+  padding: 80px 20px;
+  color: #333;
+  text-align: center;
+}
+
+.updates-title {
+  font-size: 28px;
+  color: #1a73e8;
+  margin-bottom: 40px;
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+
+.update-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.update-date {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.update-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.update-card p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.read-more {
+  font-size: 14px;
+  font-weight: bold;
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
+
+.update-tag {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  background-color: #00c1ff;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+#gallery {
+  background-color: #f9fafb;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#gallery h2 {
+  font-size: 32px;
+  color: #1d4ed8;
+  margin-bottom: 40px;
+}
+
+#gallery h2 strong {
+  background: linear-gradient(to right, #0061ff, #60efff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.gallery-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 10px;
+  transition: transform 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: scale(1.03);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.gallery-card p {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.gallery-button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 12px 30px;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.gallery-button:hover {
+  background-color: #1d4ed8;
+}
+.about-section {
+  background-color: #fff;
+  padding: 80px 40px;
+  color: #333;
+  text-align: center;
+}
+
+.about-title {
+  font-size: 32px;
+  color: #0c4ad6;
+  margin-bottom: 50px;
+}
+
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.about-image img {
+  max-width: 480px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.about-content {
+  max-width: 500px;
+}
+
+.about-subtitle {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.about-list-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1a73e8;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.about-list {
+  list-style: none;
+  padding-left: 0;
+  line-height: 1.8;
+}
+
+.about-list li {
+  font-size: 16px;
+  color: #333;
+}
+.mantra-section {
+  background: linear-gradient(to right, #3fb7fc, #6843ec);
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
+}
+
+.mantra-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.mantra-quote {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.mantra-author {
+  font-size: 18px;
+  font-style: italic;
+  opacity: 0.9;
+}
+#contact {
+  background-color: #f8f9fc;
+  padding: 80px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.contact-info h2 {
+  color: #0c4ad6;
+  margin-bottom: 20px;
+}
+
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-info li {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #333;
+}
+
+.social-links {
+  margin-top: 20px;
+}
+
+.social-links a {
+  font-size: 24px;
+  margin-right: 15px;
+  color: #555;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #0c4ad6;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 300px;
+  background: linear-gradient(to right, #0061ff, #60efff);
+  padding: 30px;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.contact-form h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #fff;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  color: #0c4ad6;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #f1f1f1;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <img src="logo.png" alt="Organization Logo">
+      <div>
+        <div>PCNHS Peer Facilitators</div>
+        <div class="tagline">Transform • Connect • Make a Difference</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#core-values">Core Values</a>
+      <a href="#updates">Updates</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="main-content">
+    <img src="logo.png" alt="Organization Logo">
+    <h1>PCNHS Peer Facilitators Organization</h1>
+    <p class="subtitle">Empowering students to support each other through mentorship, guidance, and community service.</p>
+    <div class="buttons">
+      <button onclick="location.href='#core-values'">Our Core Values</button>
+      <button onclick="location.href='#updates'">Latest Updates</button>
+    </div>
+  </section>
+  
+  <section class="core-values-section" id="core-values">
+    <h2 style="font-size: 32px; color: #0c4ad6; margin-bottom: 40px;">
+      <span style="background: linear-gradient(to right, #0061ff, #60efff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Our Core Values</span>
+    </h2>
+    <div class="core-values-list">
+      <div class="core-value">
+        <div class="icon-circle" style="background-color: #e3f0ff;">
+          <img src="2.png" alt="Transform Icon" />
+        </div>
+        <h3 style="color: #1a73e8;">Transform</h3>
+        <p>We believe in the power of personal growth and helping peers reach their full potential through continuous development and self-improvement.</p>
+      </div>
+      <div class="core-value">
+        <div class="icon-circle" style="background-color: #e6f7ff;">
+          <img src="3.png" alt="Connect Icon" />
+        </div>
+        <h3 style="color: #1da1f2;">Connect</h3>
+        <p>Building meaningful relationships that foster support and understanding within our school community through authentic communication.</p>
+      </div>
+      <div class="core-value">
+        <div class="icon-circle" style="background-color: #f8e6ff;">
+          <img src="4.png" alt="Make a Difference Icon" />
+        </div>
+        <h3 style="color: #c628d9;">Make a Difference</h3>
+        <p>We strive to create positive change through compassion, leadership, and service to others in our school and broader community.</p>
+      </div>
+    </div>
+  </section>
+
+<section class="mantra-section">
+  <div class="mantra-wrapper">
+    <h2 class="mantra-quote">"Lead with Empathy. Guide with Purpose. Serve with Heart."</h2>
+    <p class="mantra-author">— The Peer Facilitator's Mantra</p>
+  </div>
+</section>
+
+    <section class="achievements-section" id="achievements">
+  <h2>🏆 Our Achievements</h2>
+  <div class="achievement-cards">
+    <div class="achievement-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuTpFnuUZChJk-MuqeZ9q2ueSsDhQuTyUgLA&s.jepg" alt="Graduation Celebration">
+      <div class="achievement-content">
+        <div class="achievement-date"><strong>2023</strong> • May 15</div>
+        <div class="achievement-title">Best Peer Support Program</div>
+        <div class="achievement-description">Recognized by the Regional Education Department for excellence in peer mentoring and support services.</div>
+        <a class="read-more" href="#">Read more →</a>
+      </div>
+    </div>
+
+    <div class="achievement-card">
+      <img src="https://assets.trainingindustry.com/content/uploads/2020/07/Leadership-Training-That-Builds-Culture-7.21.20-1920x1080.jpg" alt="Training Workshop">
+      <div class="achievement-content">
+        <div class="achievement-date"><strong>2022</strong> • November 3</div>
+        <div class="achievement-title">Leadership Training Camp</div>
+        <div class="achievement-description">Hosted a 3-day leadership workshop to develop the next generation of student mentors and leaders.</div>
+        <a class="read-more" href="#">Read more →</a>
+      </div>
+    </div>
+
+    <div class="achievement-card">
+      <img src="https://cdn.prod.website-files.com/632264efe4bf88d3b73ab56c/63432493859df6efa39686f2_man-wearing-white-top-in-front-of-woman-wearing-blue-long-1181715-scaled.jpeg" alt="Peer Counseling">
+      <div class="achievement-content">
+        <div class="achievement-date"><strong>2021</strong> • August 22</div>
+        <div class="achievement-title">Outstanding Peer Counseling Initiative</div>
+        <div class="achievement-description">Launched a successful peer counseling initiative that supported over 200 students throughout the school year.</div>
+        <a class="read-more" href="#">Read more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--Latest updates -->
+<section class="mentorship-section">
+  <div class="horizontal-card">
+    <img src="https://media.post.rvohealth.io/wp-content/uploads/sites/4/2022/01/high-angle-view-female-girl-students-studying-classroom-school-1200x628-facebook-1200x628.jpg" alt="Mentorship Program" class="horizontal-img" />
+    <div class="update-text">
+      <div class="update-date">October 15, 2023</div>
+      <h3 class="update-title">Peer Facilitators Launch New Mentorship Program</h3>
+      <p>
+        Our organization is proud to announce the launch of <strong>"Peer Connect,"</strong> a comprehensive mentorship program designed to support incoming freshmen. The program pairs experienced peer facilitators with new students to help them navigate academic challenges and social adjustment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="updates-section" id="updates">
+  <h2 class="updates-title">🗞️ Weekly Updates</h2>
+  <div class="updates-grid">
+    <!-- Update Card 1 -->
+    <div class="update-card">
+      <div class="update-date">October 12, 2023</div>
+      <h3 class="update-title">Weekly Peer Support Session Highlights</h3>
+      <p>This week's peer support sessions focused on stress management techniques for midterm exams. Over 45 students participated in small group discussions …</p>
+      <span class="update-tag">News</span>
+      <a class="read-more" href="#">Continue reading →</a>
+    </div>
+
+    <!-- Update Card 2 -->
+    <div class="update-card">
+      <div class="update-date">October 8, 2023</div>
+      <h3 class="update-title">Upcoming Peer Facilitator Training Workshop</h3>
+      <p>Join us this Saturday for our quarterly training workshop. We'll be covering advanced listening skills, conflict resolution, and self-care for peer fa…</p>
+      <a class="read-more" href="#">Continue reading →</a>
+    </div>
+
+    <!-- Update Card 3 -->
+    <div class="update-card">
+      <div class="update-date">October 5, 2023</div>
+      <h3 class="update-title">Peer Facilitator of the Month: Maria Santos</h3>
+      <p>Congratulations to Maria Santos for being selected as our Peer Facilitator of the Month! Maria has shown exceptional dedication in supporting her peer…</p>
+      <a class="read-more" href="#">Continue reading →</a>
+    </div>
+
+    <!-- Update Card 4 -->
+    <div class="update-card">
+      <div class="update-date">October 1, 2023</div>
+      <h3 class="update-title">Community Outreach Program Success</h3>
+      <p>Our weekend outreach program to local elementary schools was a huge success. Peer facilitators conducted interactive workshops on bullying prevention …</p>
+      <span class="update-tag">Outreach</span>
+      <a class="read-more" href="#">Continue reading →</a>
+    </div>
+  </div>
+</section>
+<!--Gallery-->
+<section id="gallery">
+  <h2><span>📸</span> <strong>Moments Captured</strong></h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee3b?auto=format&fit=crop&w=800&q=80" alt="Event 1">
+      <p>Outreach Program</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1624571364218-9c58e89eff9f?auto=format&fit=crop&w=800&q=80" alt="Event 2">
+      <p>Leadership Training</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1559070198-7b1f7fc094d4?auto=format&fit=crop&w=800&q=80" alt="Event 3">
+      <p>Science Fair</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1588075592442-6b0bdf39b3b4?auto=format&fit=crop&w=800&q=80" alt="Event 4">
+      <p>Art Workshop</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80" alt="Event 5">
+      <p>Club Meeting</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1605773527854-cc87cc0d96d4?auto=format&fit=crop&w=800&q=80" alt="Event 6">
+      <p>Volunteer Cleanup</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Event 7">
+      <p>Seminar Talk</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1556514767-4c4bfb53f7be?auto=format&fit=crop&w=800&q=80" alt="Event 8">
+      <p>Music & Dance Event</p>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=80" alt="Event 9">
+      <p>Team Building</p>
+    </div>
+  </div>
+
+  <a href="gallery.html" class="gallery-button">View Full Gallery →</a>
+</section>
+<!--About us Section-->
+
+<section class="about-section" id="about">
+  <h2 class="about-title">About Our Organization</h2>
+  <div class="about-container">
+    <div class="about-image">
+      <img src="https://www.torrens.edu.au/-/media/project/laureate/apac/torrens/stories/student-life/the-5-big-benefits-of-studying-with-friends-and-how-it-could-save-you-money/the-5-big-benefits-of-studying-with-friends-and-how-it-could-save-you-money-lg.jpg?rev=e354da53cfb343a4a2306e7e43753df5.png" alt="Students Studying">
+    </div>
+    <div class="about-content">
+      <h3 class="about-subtitle">Our Mission</h3>
+      <p>
+        The PCNHS Peer Facilitators Organization is dedicated to creating a supportive school environment by empowering students to help one another through mentorship, guidance, and community service. We believe in the power of peer-to-peer connections to transform lives and build a stronger school community.
+      </p>
+      <h4 class="about-list-title">What We Do</h4>
+      <ul class="about-list">
+        <li>✔ Provide academic support and tutoring to fellow students</li>
+        <li>✔ Offer emotional and social support through peer counseling</li>
+        <li>✔ Organize community service and outreach programs</li>
+        <li>✔ Facilitate workshops on leadership, communication, and life skills</li>
+        <li>✔ Create initiatives that promote a positive school climate</li>
+      </ul>
+    </div>
+  </div>
+<section id="contact">
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>Contact Information</h2>  
+      <ul>
+        <li><strong>Address</strong><br>PCNHS Campus, Main Road, City</li>
+        <li><strong>Email</strong><br>peerfacilitators@pcnhs.edu</li>
+        <li><strong>Phone</strong><br>(123) 456-7890</li>
+        <li><strong>Office Hours</strong><br>Mon–Fri: 8:00 AM – 4:00 PM</li>
+      </ul>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form action="mailto:vanzkeansazon@gmail.com" method="POST" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" rows="5" placeholder="Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</body>
+</html>
